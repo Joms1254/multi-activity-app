@@ -34,9 +34,7 @@ export default function Home() {
     
     if (confirm('Are you sure you want to delete your account and all associated data? This action cannot be undone.')) {
         try {
-            // This is a simplified deletion. 
-            // In production, you should use a Supabase Edge Function 
-            // to delete the user and cascade-delete their data securely.
+
             await supabase.from('todos').delete().eq('user_id', user.id);
             await supabase.from('photos').delete().eq('user_id', user.id);
             await supabase.from('foods').delete().eq('user_id', user.id);
@@ -44,11 +42,7 @@ export default function Home() {
             await supabase.from('pokemon_reviews').delete().eq('user_id', user.id);
             await supabase.from('notes').delete().eq('user_id', user.id);
             
-            // Example of deleting from storage (ensure policies are set)
-            // This is a placeholder, you'd need to list files first
-            // await supabase.storage.from('photos').remove([`user_folder/${user.id}`]); 
 
-            // Sign out *after* data deletion
             await signOut();
             alert('Account deleted successfully.');
         } catch (error: any) {
@@ -58,7 +52,7 @@ export default function Home() {
     }
   };
 
-  // --- Logged-out View: Sign In / Sign Up Form ---
+
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
